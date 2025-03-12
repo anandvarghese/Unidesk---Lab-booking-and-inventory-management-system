@@ -1,0 +1,126 @@
+@if(!isComputersLoading){
+<ion-card class="ion-margin-top">
+  <img [src]="lab.image" alt="Lab Layout" />
+  <ion-card-content>
+    @if(computers.length>0){
+    <ion-list>
+      <ion-item>
+        <ion-input
+          id="date"
+          label="Select Date"
+          labelPlacement="stacked"
+          [value]="selectedDate | date"
+        ></ion-input>
+        <ion-popover trigger="date" [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime
+              (ionChange)="onSelectDateChanged()"
+              showDefaultButtons="true"
+              presentation="date"
+              [(ngModel)]="selectedDate"
+              [min]="minDate"
+              [max]="maxDate"
+            >
+            </ion-datetime>
+          </ng-template>
+        </ion-popover>
+      </ion-item>
+
+      <ion-item>
+        <ion-select
+          (ionChange)="getComputerBookings()"
+          placeholder="Select a Computer"
+          [(ngModel)]="selectedComputer"
+        >
+          <ion-select-option
+            [disabled]="computer.disabled"
+            *ngFor="let computer of computers"
+            [value]="computer.id"
+            >{{ computer.name }}</ion-select-option
+          >
+        </ion-select>
+      </ion-item>
+
+      @if(selectedComputer && !isComputerBookingsLoading &&
+      availableTimes.length>1){
+      <ion-item>
+        <ion-input
+          id="startTimePicker"
+          labelPlacement="stacked"
+          label="Start Time"
+          [value]="startTime | date : 'shortTime'"
+        ></ion-input>
+        <ion-popover
+          trigger="startTimePicker"
+          class="date-time"
+          [keepContentsMounted]="true"
+        >
+          <ng-template>
+            <ion-datetime
+              mode="ios"
+              showDefaultButtons="true"
+              (ionChange)="updateEndTimeOptions()"
+              [minuteValues]="0"
+              [hourValues]="availableTimes"
+              hourCycle="h24"
+              [(ngModel)]="startTime"
+              presentation="time"
+            >
+            </ion-datetime>
+          </ng-template>
+        </ion-popover>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="End Time"
+          labelPlacement="stacked"
+          id="endTimePicker"
+          [value]="endTime | date : 'shortTime'"
+        ></ion-input>
+        <ion-popover
+          trigger="endTimePicker"
+          class="date-time"
+          [keepContentsMounted]="true"
+        >
+          <ng-template>
+            <ion-datetime
+              mode="ios"
+              [hourValues]="availableTimes"
+              showDefaultButtons="true"
+              (ionChange)="updateStartTimeOptions()"
+              [minuteValues]="0"
+              hourCycle="h24"
+              [(ngModel)]="endTime"
+              presentation="time"
+            >
+            </ion-datetime>
+          </ng-template>
+        </ion-popover>
+      </ion-item>
+
+      }
+    </ion-list>
+
+    <ion-button
+      [disabled]="
+        !selectedComputer ||
+        !selectedDate ||
+        !startTime ||
+        !endTime ||
+        isAddingBooking
+      "
+      expand="block"
+      (click)="addBooking()"
+    >
+      @if(isAddingBooking){
+      <ion-spinner name="circular"></ion-spinner>
+      }@else {Book}
+    </ion-button>
+    }@else{
+    <p>No computers available</p>
+    }
+  </ion-card-content>
+</ion-card>
+
+}

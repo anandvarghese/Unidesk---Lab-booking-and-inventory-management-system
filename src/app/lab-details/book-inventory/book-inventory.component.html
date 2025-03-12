@@ -1,0 +1,82 @@
+@if(!isInventoryLoading){
+<ion-card class="ion-margin-top">
+  <ion-card-content>
+    @if(inventory.length>0){
+    <ion-list>
+      <ion-item
+        class="inventory"
+        lines="none"
+        (click)="onSelectInventoryItem(item)"
+        [class.selected]="inventoryId === item.id"
+        *ngFor="let item of inventory"
+      >
+        {{ item.name }}
+      </ion-item>
+
+      @if(inventoryId && !inventoryBookingsLoading ){
+      <ion-item>
+        <ion-input
+          labelPlacement="stacked"
+          label="Start Date"
+          [value]="startDate | date"
+          id="startDatePicker"
+        ></ion-input>
+        <ion-popover trigger="startDatePicker" [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime
+              (ionChange)="updateEndDate()"
+              [min]="minDate"
+              [max]="maxDate"
+              [isDateEnabled]="disableInventoryDates"
+              showDefaultButtons="true"
+              presentation="date"
+              [(ngModel)]="startDate"
+            >
+            </ion-datetime>
+          </ng-template>
+        </ion-popover>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="End Date"
+          labelPlacement="stacked"
+          [value]="endDate | date"
+          id="endDatePicker"
+        ></ion-input>
+        <ion-popover trigger="endDatePicker" [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime
+              [min]="minDate"
+              [max]="maxDate"
+              [isDateEnabled]="disableInventoryDates"
+              (ionChange)="updateStartDate()"
+              showDefaultButtons="true"
+              presentation="date"
+              [(ngModel)]="endDate"
+            >
+            </ion-datetime>
+          </ng-template>
+        </ion-popover>
+      </ion-item>
+
+      }
+    </ion-list>
+
+    <ion-button
+      [disabled]="!inventoryId || !startDate || !endDate || isAddingBooking"
+      expand="block"
+      (click)="addBooking()"
+    >
+      @if(isAddingBooking){
+      <ion-spinner name="circular"></ion-spinner>
+      }@else {Book}
+    </ion-button>
+
+    }@else {
+    <p>No inventory available</p>
+    }
+  </ion-card-content>
+</ion-card>
+
+}

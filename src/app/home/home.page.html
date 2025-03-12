@@ -1,0 +1,38 @@
+  <ion-header>
+    <ion-toolbar>
+      @if(isLoading){
+        <ion-progress-bar type="indeterminate"></ion-progress-bar>
+      }@else {
+        <ion-buttons slot="start">
+          <ion-menu-button></ion-menu-button>
+        </ion-buttons>
+        <ion-title>Home</ion-title>
+        <ion-buttons slot="end">
+          <ion-button routerLink="/profile">
+            <ion-icon
+            color="primary"
+
+            name="person-circle-outline" size="large"></ion-icon>
+          </ion-button>
+          </ion-buttons>
+
+      }
+    </ion-toolbar>
+  </ion-header>
+<ion-content class="ion-padding" fullscreen>
+  @if(!isLoading){
+    <ion-grid>
+        <ion-row class="ion-justify-content-center">
+          <ion-col size="12" size-md="4" *ngFor="let lab of labs">
+            <ion-card (click)="openLab(lab)">
+              <img [src]="lab.image" alt="Lab Layout">
+              <ion-card-header>
+                <ion-card-title>{{ lab.name }}</ion-card-title>
+              </ion-card-header>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+    </ion-grid>
+
+  }
+</ion-content>

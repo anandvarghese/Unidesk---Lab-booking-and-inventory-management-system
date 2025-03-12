@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    @if(!isLoading){
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Profile</ion-title>
+
+    }@else {
+    <ion-progress-bar type="indeterminate"></ion-progress-bar>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" fullscreen>
+  @if(!isLoading){
+  <ion-grid>
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="4">
+        <ion-card>
+          <ion-card-content>
+            <ion-list>
+              <ion-item>
+                <ion-label position="stacked">Name</ion-label>
+                <ion-text>{{ user.fullName }}</ion-text>
+              </ion-item>
+
+              <ion-item>
+                <ion-label position="stacked">Email</ion-label>
+                <ion-text>{{ user.email }}</ion-text>
+              </ion-item>
+            </ion-list>
+
+            <div class="ion-margin-top">
+              <ion-button color="primary" (click)="changePassword()"
+                >Change Password</ion-button
+              >
+              <ion-button color="danger" (click)="logout()">Logout</ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  }
+</ion-content>

@@ -1,0 +1,14 @@
+ion-list {
+  ion-item.inventory {
+    cursor: pointer;
+    border: 2px solid #979ca7;
+    border-radius: 8px;
+    margin-top: 10px;
+    &.selected {
+      --background: var(--ion-color-primary);
+      color: white;
+      border-radius: 8px;
+      border-color: white;
+    }
+  }
+}

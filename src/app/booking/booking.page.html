@@ -1,0 +1,111 @@
+<ion-header>
+  <ion-toolbar>
+    @if(isLoading){
+    <ion-progress-bar type="indeterminate"></ion-progress-bar>
+    } @else {
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Bookings</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/profile">
+        <ion-icon
+          color="primary"
+          name="person-circle-outline"
+          size="large"
+        ></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" fullscreen>
+  @if(!isLoading){
+  <ion-grid>
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="8">
+        <ion-segment
+          (ionChange)="onSegmentChanged()"
+          [(ngModel)]="activeSegment"
+        >
+          <ion-segment-button value="labs">
+            <ion-label>Computers</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="inventory">
+            <ion-label>Inventory</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+
+        <ion-list class="ion-margin-top">
+          @if(activeSegment==='labs' && computerBookings.length > 0){ @for(
+          booking of computerBookings; track booking.id){
+          <ion-item style="position: relative" lines="none">
+            <ion-label>
+              <h2 style="font-weight: bold">
+                {{user.fullName}}
+                <span style="right: 16px; position: absolute"
+                  >{{booking.startDate.toDate() | date:'dd MMM YYY'}}
+                </span>
+              </h2>
+
+              <p>{{booking.computer?.name}}|{{booking.lab?.name}}</p>
+              <p style="font-weight: bold; color: black">
+                {{booking.startDate.toDate() | date:'HH:mm'}} -
+                {{booking.endDate.toDate() | date:'HH:mm'}}
+              </p>
+              @if(booking.bookingStatus===bookingStatus.PENDING){
+              <ion-buttons class="ion-hide-md-up">
+                <ion-button color="danger" (click)="confirmDelete(booking.id)"
+                  >Cancel</ion-button
+                >
+              </ion-buttons>
+              }
+            </ion-label>
+            @if(booking.bookingStatus===bookingStatus.PENDING){
+            <ion-buttons class="ion-hide-md-down ion-margin-top" slot="end">
+              <ion-button color="danger" (click)="confirmDelete(booking.id)"
+                >Cancel</ion-button
+              >
+            </ion-buttons>
+            }
+          </ion-item>
+          } } @else if(activeSegment==='inventory' && inventoryBookings.length >
+          0){ @for(booking of inventoryBookings; track booking.id){
+          <ion-item lines="none">
+            <ion-label>
+              <h2 style="font-weight: bold">{{user.fullName}}</h2>
+              <p>{{booking.inventory?.name}}|{{booking.lab?.name}}</p>
+              <p style="font-weight: bold">
+                <b style="color: black">From: </b>{{ booking.startDate.toDate()
+                | date:'dd MMM YYYY HH:mm' }}
+              </p>
+              <p style="font-weight: bold">
+                <b style="color: black">To: </b>
+                {{booking.endDate.toDate() | date:'dd MMM YYYY HH:mm'}}
+              </p>
+              @if(booking.bookingStatus===bookingStatus.PENDING){
+              <ion-buttons class="ion-hide-md-up">
+                <ion-button color="danger" (click)="confirmDelete(booking.id)"
+                  >Cancel</ion-button
+                >
+              </ion-buttons>
+              }
+            </ion-label>
+            @if(booking.bookingStatus===bookingStatus.PENDING){
+            <ion-buttons class="ion-hide-md-down ion-margin-top" slot="end">
+              <ion-button color="danger" (click)="confirmDelete(booking.id)"
+                >Cancel</ion-button
+              >
+            </ion-buttons>
+            }
+          </ion-item>
+          } } @else {
+          <p class="ion-padding">No bookings found.</p>
+          }
+        </ion-list>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  }
+</ion-content>

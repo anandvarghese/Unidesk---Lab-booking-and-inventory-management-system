@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar>
+    @if(isLoading){
+    <ion-progress-bar type="indeterminate"></ion-progress-bar>
+    } @if(!isLoading){
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>{{ lab.name }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/profile">
+        <ion-icon
+          color="primary"
+          name="person-circle-outline"
+          size="large"
+        ></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    }
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding" fullscreen>
+  @if(!isLoading){
+  <ion-grid>
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="8" size-lg="4">
+        <ion-segment [(ngModel)]="activeSegment">
+          <ion-segment-button value="computers">
+            <ion-label>Computers</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="inventory">
+            <ion-label>Inventory</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+        @if(activeSegment==='computers'){
+        <app-book-computers [lab]="lab" [userId]="userId"></app-book-computers>
+        }@else {
+        <app-book-inventory [lab]="lab" [userId]="userId"></app-book-inventory>
+        }
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  }
+</ion-content>

@@ -1,0 +1,59 @@
+<!-- Sidebar Menu -->
+<ion-menu content-id="main-content">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>UniDesk</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+    <ion-list>
+      <ion-item
+        routerLinkActive="active-link"
+        routerLink="/home"
+        routerDirection="root"
+        (click)="closeMenu()"
+      >
+        <ion-label>Home</ion-label>
+      </ion-item>
+      <ion-item
+        routerLinkActive="active-link"
+        routerLink="/bookings"
+        routerDirection="root"
+        (click)="closeMenu()"
+      >
+        <ion-label>Bookings</ion-label>
+      </ion-item>
+
+      @if(isAdmin){
+      <ion-item
+        routerLinkActive="active-link"
+        routerLink="/manage-bookings"
+        routerDirection="root"
+        (click)="closeMenu()"
+      >
+        <ion-label>Manage Bookings</ion-label>
+      </ion-item>
+
+      <ion-item
+        routerLinkActive="active-link"
+        routerLink="/manage-inventory"
+        routerDirection="root"
+        (click)="closeMenu()"
+      >
+        <ion-label>Manage Inventory</ion-label>
+      </ion-item>
+
+      }
+
+      <ion-item routerLinkActive="active-link" (click)="logout()">
+        <ion-label color="danger">Logout</ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-content>
+</ion-menu>
+
+<!-- Main Content -->
+<div class="ion-page" id="main-content">
+  <ion-router-outlet></ion-router-outlet>
+</div>

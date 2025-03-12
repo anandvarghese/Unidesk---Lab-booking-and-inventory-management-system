@@ -1,0 +1,7 @@
+{
+  "name": "UniDesk",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
